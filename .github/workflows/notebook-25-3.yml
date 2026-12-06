@@ -1,6 +1,9 @@
 # Execute the final Jupyter notebook and preserve its outputs as a CI artifact.
 # Do not commit back to review branches: the versioned notebook in main is
 # already executed, and bot pushes created extra workflow runs and conflicts.
+# The notebook check is required for main. For image-only or documentation-only
+# pull requests excluded by these path filters, use workflow_dispatch on the PR
+# branch to run the same full validation before merging.
 name: Final capstone notebook reproduction
 
 on:
